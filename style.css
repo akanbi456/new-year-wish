@@ -1,0 +1,856 @@
+/* 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b18;
+    color: white;
+}
+
+.navbar {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080b18;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span,
+h1 span,
+h2 span {
+    color: #f9c74f;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #f9c74f;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at center, #252044 0%, #080b18 65%);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.welcome {
+    color: #f9c74f;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.description {
+    color: #c2c2ce;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 45px 0;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(249,199,79,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 105px;
+}
+
+.time-box h2 {
+    color: #f9c74f;
+    font-size: 35px;
+}
+
+.time-box p {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #f9c74f;
+    color: #080b18;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #f9c74f44;
+}
+
+.wishes-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: #0d1020;
+}
+
+.wishes-section h2,
+.about h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.wishes-section > p:not(.welcome) {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.wish-card {
+    max-width: 500px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    background: #171b30;
+    border: 1px solid #33364b;
+    text-align: left;
+}
+
+.wish-card label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 13px;
+}
+
+.wish-card input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 9px;
+    background: #0d1020;
+    color: white;
+    outline: none;
+}
+
+.wish-card input:focus {
+    border-color: #f9c74f;
+}
+
+.wish-card button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #f9c74f;
+    color: #080b18;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.wish-card button:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #0d1020;
+    border-radius: 10px;
+    color: #f9c74f;
+    line-height: 1.8;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.share-btn {
+    background: #25D366 !important;
+    color: white !important;
+}
+
+.about {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: #aaa;
+}
+
+.about h3 {
+    color: #f9c74f;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050711;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-box {
+        min-width: 75px;
+        padding: 15px 10px;
+    }
+
+    .time-box h2 {
+        font-size: 26px;
+    }
+
+    .wish-card {
+        padding: 22px;
+    }
+} */
+
+
+:root {
+    --gold: #f9c74f;
+    --dark: #080b18;
+    --white: #ffffff;
+    --muted: #b6b6c4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080b18;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span,
+.hero h1 span,
+.section-heading h2 span,
+.received-section h2 span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(ellipse at center, #292044, #080b18 70%);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 40px 0;
+}
+
+.time-box {
+    min-width: 95px;
+    padding: 18px;
+    border: 1px solid #f9c74f55;
+    background: #ffffff0c;
+    border-radius: 12px;
+}
+
+.time-box h2 {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+.time-box span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    display: inline-block;
+    border: none;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover,
+button:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+/* CREATE SECTION */
+
+.create-section {
+    padding: 100px 20px;
+    background: #0d1020;
+}
+
+.section-heading {
+    text-align: center;
+}
+
+.section-heading h2,
+.received-section > h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child,
+.received-description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-card {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 35px;
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    background: #171b30;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    background: #0d1020;
+    border: 1px solid #3c4055;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.generate-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#formStatus {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+/* RESULT */
+
+.result-section {
+    max-width: 550px;
+    margin: 50px auto 0;
+    text-align: center;
+}
+
+.result-heading {
+    margin-bottom: 25px;
+}
+
+.result-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.result-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* GREETING CARD */
+
+.greeting-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 550px;
+    min-height: 470px;
+    margin: 0 auto;
+    padding: 45px 28px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top, #45311d, #151324 65%, #080b18);
+    box-shadow: 0 15px 50px #0008;
+}
+
+.greeting-card::before,
+.greeting-card::after {
+    content: "✦";
+    position: absolute;
+    color: #f9c74f88;
+    font-size: 55px;
+}
+
+.greeting-card::before {
+    top: 20px;
+    left: 18px;
+}
+
+.greeting-card::after {
+    bottom: 20px;
+    right: 18px;
+}
+
+/* CARD THEMES */
+
+.greeting-card.gold {
+    background:
+        radial-gradient(circle at top, #60441e, #211a21 65%, #080b18);
+    border-color: #f9c74f;
+}
+
+.greeting-card.royal {
+    background:
+        radial-gradient(circle at top, #61318c, #211333 65%, #100b1e);
+    border-color: #d5a5ff;
+}
+
+.greeting-card.royal h1,
+.greeting-card.royal .card-small,
+.greeting-card.royal .card-bottom,
+.greeting-card.royal .card-to span,
+.greeting-card.royal .card-from span {
+    color: #d5a5ff;
+}
+
+.greeting-card.royal .gold-line {
+    background: #d5a5ff;
+}
+
+.greeting-card.midnight {
+    background:
+        radial-gradient(circle at top, #174b78, #101c35 65%, #080b18);
+    border-color: #70c7ff;
+}
+
+.greeting-card.midnight h1,
+.greeting-card.midnight .card-small,
+.greeting-card.midnight .card-bottom,
+.greeting-card.midnight .card-to span,
+.greeting-card.midnight .card-from span {
+    color: #70c7ff;
+}
+
+.greeting-card.midnight .gold-line {
+    background: #70c7ff;
+}
+
+.card-top {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.card-small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.greeting-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 6vw, 40px);
+    font-weight: 500;
+}
+
+.greeting-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(70px, 14vw, 100px);
+    color: var(--gold);
+    line-height: 1.2;
+}
+
+.gold-line {
+    width: 70px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.card-to {
+    margin: 20px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.card-to span,
+.card-from span {
+    color: var(--gold);
+}
+
+.card-message {
+    color: #e1dce5;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.card-from {
+    margin: 25px 0;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.card-bottom {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+/* SHARE ACTIONS */
+
+.share-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.share-actions button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.whatsapp-btn {
+    background: #25d366;
+    color: white;
+}
+
+.download-btn {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.copy-btn,
+.new-btn {
+    background: #282d44;
+    color: white;
+}
+
+/* RECEIVED GREETING */
+
+.received-section {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.received-section .greeting-card {
+    margin: 35px auto;
+}
+
+.received-description {
+    margin-top: 10px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 5vw, 40px);
+}
+
+.about p {
+    max-width: 620px;
+    margin: 20px auto;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.about h3 {
+    color: var(--gold);
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    background: #050711;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+footer .copyright {
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    .navbar {
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+    }
+
+    .navbar .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .countdown {
+        gap: 9px;
+    }
+
+    .time-box {
+        min-width: 72px;
+        padding: 13px 7px;
+    }
+
+    .time-box h2 {
+        font-size: 25px;
+    }
+
+    .form-card {
+        padding: 23px;
+    }
+
+    .greeting-card {
+        padding: 38px 18px;
+        min-height: 440px;
+    }
+
+    .card-message {
+        font-size: 12px;
+    }
+}
